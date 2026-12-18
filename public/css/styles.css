@@ -1159,3 +1159,19 @@ body { font-variant-numeric: lining-nums; font-variant-ligatures: no-common-liga
   .s-join__inner { padding-top: 48px; padding-bottom: 44px; }
   .s-closing__inner { padding-top: 48px; padding-bottom: 56px; }
 }
+
+/* ---------- Team portraits: one identical square for all four ----------
+   Sarah and Tory are square already; Gary and Sherry are portrait, so they are
+   cropped to a square around the face. Each is shown well below its natural size. */
+.team-card__photo[data-pad="group"] img {
+  width: 100%; height: auto; max-width: min(100%, 400px); max-height: none;   /* 400px = the smallest source (Sarah), so none is upscaled */
+  aspect-ratio: 1 / 1; object-fit: cover;
+}
+@media (max-width: 599px) {
+  .team-card__photo.img-padded[data-pad="group"] { width: 104px; height: 104px; padding: 9%; }
+  .team-card { grid-template-columns: 104px minmax(0, 1fr); }
+}
+@media (max-width: 359px) {
+  .team-card__photo.img-padded[data-pad="group"] { width: 84px; height: 84px; }
+  .team-card { grid-template-columns: 84px minmax(0, 1fr); }
+}
