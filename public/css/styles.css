@@ -517,7 +517,7 @@ body { font-variant-numeric: lining-nums; font-variant-ligatures: no-common-liga
    <900   tablet portrait (768): split layouts stack
    <600   mobile (375): single column
    ========================================================================== */
-@media (max-width: 1399px) {
+@media (max-width: 1239px) {
   .br-lg { display: none; }
 
   .site-header__inner { padding: 0 var(--gutter); }
@@ -991,7 +991,7 @@ body { font-variant-numeric: lining-nums; font-variant-ligatures: no-common-liga
 .site-footer__links a:hover { text-decoration-thickness: 2px; }
 .site-footer__legal { line-height: 1.2; }
 
-@media (max-width: 1399px) {
+@media (max-width: 1239px) {
   .benefit-list { column-gap: 28px; }
   .benefit-list li { font-size: 22px; }
 }
@@ -1022,4 +1022,16 @@ body { font-variant-numeric: lining-nums; font-variant-ligatures: no-common-liga
 
 /* Team roles from the live site are longer than the mockup's: let them wrap and keep quotes aligned */
 .team-card__role, .team-card__role--long { white-space: normal; line-height: 1.4; letter-spacing: 0.12em; }
-@media (min-width: 1400px) { .team-card__role { min-height: 2.8em; } }
+@media (min-width: 1240px) { .team-card__role { min-height: 2.8em; } }
+
+/* ---------- Desktop scale ----------
+   The layout is built at the mockups' 1440px scale, which reads large on a
+   laptop. From 1240px up the whole page is drawn at 85% (like browser zoom),
+   so type, spacing and sections shrink together and keep their proportions.
+   The breakpoints above are in the zoomed coordinate space: the "wide" layout
+   applies from 1240px of real viewport, which is 1459px+ of layout width.
+   Change --ui-scale to resize everything; 1 restores the mockup scale. */
+@media (min-width: 1240px) {
+  :root { --ui-scale: .85; }
+  body { zoom: var(--ui-scale); }
+}
