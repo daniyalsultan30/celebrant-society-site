@@ -1,0 +1,7 @@
+# Keep the deploy to the site itself
+/*.png
+/*.md
+qa/
+_originals/
+scripts/
+.DS_Store

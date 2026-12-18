@@ -1,0 +1,117 @@
+{
+ "board-gary.jpg": {
+  "h": 640,
+  "padded": true,
+  "w": 440
+ },
+ "board-sarah.jpg": {
+  "h": 400,
+  "padded": true,
+  "w": 400
+ },
+ "board-sherry.jpg": {
+  "h": 841,
+  "padded": false,
+  "w": 550
+ },
+ "board-tory.jpg": {
+  "h": 1600,
+  "padded": false,
+  "w": 1600
+ },
+ "celebrant-dee.jpg": {
+  "h": 1409,
+  "padded": false,
+  "w": 1012
+ },
+ "celebrant-emma.jpg": {
+  "h": 412,
+  "padded": true,
+  "w": 330
+ },
+ "celebrant-helena.jpg": {
+  "h": 595,
+  "padded": true,
+  "w": 439
+ },
+ "celebrant-melanie.jpg": {
+  "h": 1600,
+  "padded": false,
+  "w": 1143
+ },
+ "celebrant-michael.jpg": {
+  "h": 1600,
+  "padded": false,
+  "w": 1202
+ },
+ "celebrant-pamela.jpg": {
+  "h": 1254,
+  "padded": false,
+  "w": 1254
+ },
+ "celebrant-sarah.jpg": {
+  "h": 400,
+  "padded": true,
+  "w": 400
+ },
+ "celebrant-tory.jpg": {
+  "h": 920,
+  "padded": false,
+  "w": 920
+ },
+ "hero.jpg": {
+  "h": 720,
+  "padded": false,
+  "w": 1280
+ },
+ "launch-film-poster.jpg": {
+  "h": 720,
+  "padded": false,
+  "w": 1280
+ },
+ "partner-burial-cloud.jpg": {
+  "h": 903,
+  "padded": false,
+  "w": 1600
+ },
+ "supplier-afterstone.jpg": {
+  "h": 1143,
+  "padded": false,
+  "w": 1143
+ },
+ "supplier-burial-cloud.jpg": {
+  "h": 740,
+  "padded": false,
+  "w": 1137
+ },
+ "supplier-caroline-nixon.jpg": {
+  "h": 789,
+  "padded": false,
+  "w": 1206
+ },
+ "supplier-cornwall-funerals.jpg": {
+  "h": 866,
+  "padded": false,
+  "w": 1600
+ },
+ "supplier-joanne-banham.jpg": {
+  "h": 206,
+  "padded": true,
+  "w": 194
+ },
+ "supplier-mjmakes.jpg": {
+  "h": 390,
+  "padded": true,
+  "w": 238
+ },
+ "supplier-queen-bee.jpg": {
+  "h": 150,
+  "padded": true,
+  "w": 150
+ },
+ "supplier-sugarspice.jpg": {
+  "h": 945,
+  "padded": false,
+  "w": 945
+ }
+}
