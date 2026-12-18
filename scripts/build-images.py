@@ -4,7 +4,7 @@
 * applies EXIF rotation, flattens transparency, saves progressive JPEG
 * crops card/screenshot sources down to the portrait (CROPS)
 * shrinks anything over MAX_SIDE on its long side (quality 82)
-* writes assets/img/manifest.json: natural size and whether the image needs
+* writes public/assets/img/manifest.json: natural size and whether the image needs
   the .img-padded treatment (intrinsic short side < PAD_BELOW px)
 
 Usage: python3 scripts/build-images.py
@@ -13,7 +13,7 @@ import json, os, sys
 from PIL import Image, ImageOps
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC, DST = os.path.join(ROOT, '_originals'), os.path.join(ROOT, 'assets', 'img')
+SRC, DST = os.path.join(ROOT, '_originals'), os.path.join(ROOT, 'public', 'assets', 'img')
 MAX_SIDE, PAD_BELOW, QUALITY = 1600, 450, 82
 BG = (254, 251, 247)  # --paper, for flattening transparent PNGs
 

@@ -16,7 +16,7 @@ const { chromium } = require('playwright');
 const path = require('path');
 
 const PAD_BELOW = 450, MAX_UPSCALE = 1.3;
-const url = (process.argv[2] && /^(https?|file):/.test(process.argv[2])) ? process.argv[2] : 'file://' + path.resolve(__dirname, '..', 'index.html');
+const url = (process.argv[2] && /^(https?|file):/.test(process.argv[2])) ? process.argv[2] : 'file://' + path.resolve(__dirname, '..', 'public', 'index.html');
 const widths = process.argv.slice(2).filter(a => /^\d+$/.test(a)).map(Number);
 if (!widths.length) widths.push(1440, 1024, 768, 375);
 
