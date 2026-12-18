@@ -4,6 +4,8 @@
  *
  *   rule 1  every <img> loads (naturalWidth > 0)
  *   rule 2  intrinsic short side < 450px  <=>  the image sits inside .img-padded
+ *           (a frame marked data-pad="group" is padded on purpose so a set of images
+ *           matches, e.g. the four board portraits; it may hold larger images)
  *   rule 3  full-bleed (cover) images are never upscaled more than 1.3x
  *   rule 4  padded images are never shown above 1x
  *   rule 5  no horizontal scroll
@@ -39,16 +41,16 @@ if (!widths.length) widths.push(1440, 1024, 768, 375);
     // On phones the supplier cards are a swipe row; hidden (filtered) items are not measured
     const rows = await page.evaluate(({ PAD_BELOW }) => [...document.images].filter(i => i.getClientRects().length).map(i => {
       const nw = i.naturalWidth, nh = i.naturalHeight, r = i.getBoundingClientRect(), cs = getComputedStyle(i);
-      const padded = !!i.closest('.img-padded'); const fit = cs.objectFit;
+      const padFrame = i.closest('.img-padded'); const padded = !!padFrame; const group = !!(padFrame && padFrame.dataset.pad === 'group'); const fit = cs.objectFit;
       const scale = (fit === 'cover') ? Math.max(r.width / nw, r.height / nh) : Math.min(r.width / nw, r.height / nh);
-      return { src: i.getAttribute('src').split('/').pop(), nw, nh, padded, fit, shown: Math.round(r.width) + 'x' + Math.round(r.height), scale: +scale.toFixed(2), alt: (i.alt || '').trim().length, short: Math.min(nw, nh) };
+      return { src: i.getAttribute('src').split('/').pop(), nw, nh, padded, fit, shown: Math.round(r.width) + 'x' + Math.round(r.height), scale: +scale.toFixed(2), alt: (i.alt || '').trim().length, short: Math.min(nw, nh), group };
     }), { PAD_BELOW });
     const sw = await page.evaluate(() => ({ s: document.documentElement.scrollWidth, c: document.documentElement.clientWidth }));
     const bad = [];
     for (const r of rows) {
       if (!(r.nw > 0)) bad.push(r.src + ': failed to load');
       if (!r.alt) bad.push(r.src + ': missing alt text');
-      if (r.nw > 0 && (r.short < PAD_BELOW) !== r.padded) bad.push(`${r.src}: short side ${r.short}px but ${r.padded ? 'is' : 'is not'} padded`);
+      if (r.nw > 0 && !r.group && (r.short < PAD_BELOW) !== r.padded) bad.push(`${r.src}: short side ${r.short}px but ${r.padded ? 'is' : 'is not'} padded`);
       if (!r.padded && r.scale > MAX_UPSCALE) bad.push(`${r.src}: upscaled ${r.scale}x (limit ${MAX_UPSCALE}x)`);
       if (r.padded && r.scale > 1.001) bad.push(`${r.src}: padded image shown at ${r.scale}x (limit 1x)`);
     }

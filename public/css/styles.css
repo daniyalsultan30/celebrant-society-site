@@ -1090,3 +1090,72 @@ body { font-variant-numeric: lining-nums; font-variant-ligatures: no-common-liga
   .site-footer__legal .site-footer__office, .site-footer__legal .site-footer__links { margin-top: 6px !important; }
   .site-footer__links a { color: rgba(254, 251, 247, .84); }
 }
+
+/* ==========================================================================
+   Refinements: smaller How it works, a rebuilt Burial Cloud block, consistent
+   team portraits and tighter spacing between sections
+   ========================================================================== */
+
+/* ---------- Team: all four portraits share one framed treatment ---------- */
+.team-card__photo.img-padded[data-pad="group"] { padding: 12%; }
+
+/* ---------- Burial Cloud: a contained image beside the copy, uncropped ---------- */
+.s-partner { padding: 56px 0; }
+.s-partner__inner {
+  display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); align-items: center;
+  column-gap: clamp(32px, 4.4vw, 64px); row-gap: 32px;
+  max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter);
+}
+.s-partner__media { margin: 0; }
+.s-partner__media img {
+  display: block; width: 100%; height: auto; aspect-ratio: 1600 / 903; object-fit: cover;
+  border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--line);
+  box-shadow: 0 24px 48px -34px rgba(60, 45, 20, .35);
+}
+.s-partner__copy { padding: 0; }
+.s-partner .eyebrow { max-width: none; font-size: 16.5px; letter-spacing: 0.2em; }
+.s-partner__title { margin-top: 16px; font-size: clamp(34px, 3.7vw, 50px); line-height: 1.1; }
+.s-partner__text { max-width: 34em; margin-top: 18px; font-size: 18px; line-height: 1.6; letter-spacing: 0; }
+.s-partner__btn { height: 54px; min-width: 0; margin-top: 26px; padding: 0 28px; font-size: 21px; gap: 10px; }
+.s-partner__btn .icon { width: 22px; height: 22px; }
+@media (max-width: 899px) {
+  .s-partner__inner { grid-template-columns: minmax(0, 1fr); }
+  .s-partner__title .nowrap { white-space: normal; }
+}
+@media (max-width: 599px) {
+  .s-partner { padding: 44px 0; }
+  .s-partner__inner { row-gap: 26px; }
+  .s-partner__text { font-size: 17px; }
+  .s-partner__btn { width: 100%; max-width: none; }
+}
+
+@media (min-width: 1240px) {
+  .s-partner__inner { padding: 0 50px; }
+  /* ---------- How it works: slightly smaller ---------- */
+  .s-how .section-title { font-size: clamp(60px, 5.6vw, 76px); margin-top: 24px; }
+  .s-how .eyebrow { font-size: 19px; }
+  .steps { margin-top: 52px; }
+  .steps::before { top: 52px; }
+  .step__num { padding: 0 34px; font-size: clamp(70px, 6.2vw, 100px); }
+  .step__title { margin-top: 14px; font-size: clamp(34px, 3.2vw, 46px); }
+  .step__text { max-width: 330px; margin-top: 18px; font-size: 20px; line-height: 1.55; }
+}
+
+/* ---------- Spacing: no big empty bands between sections ---------- */
+@media (min-width: 600px) {
+  .s-hero__inner { padding-bottom: 44px; }
+  .s-directory__inner { padding-top: 56px; padding-bottom: 56px; }
+  .s-how__inner { padding-top: 56px; padding-bottom: 56px; }
+  .s-coop__inner { padding-top: 76px; padding-bottom: 84px; }
+  .s-join__inner { padding-top: 72px; padding-bottom: 56px; }
+  .s-launch__inner { padding-top: 56px; padding-bottom: 56px; }
+  .s-suppliers__inner { padding-top: 56px; padding-bottom: 56px; }
+  .s-team__inner { padding-top: 56px; padding-bottom: 56px; }
+  .s-closing__inner { padding-top: 64px; padding-bottom: 80px; }
+}
+@media (max-width: 599px) {
+  .s-how__inner { padding-top: 48px; padding-bottom: 48px; }
+  .s-launch__inner, .s-suppliers__inner, .s-team__inner, .s-directory__inner { padding-top: 44px; padding-bottom: 44px; }
+  .s-join__inner { padding-top: 48px; padding-bottom: 44px; }
+  .s-closing__inner { padding-top: 48px; padding-bottom: 56px; }
+}
